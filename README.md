@@ -1,8 +1,26 @@
 # Airbnb Calendar Data Cleaning with Pandas
 
-A beginner-friendly data cleaning and exploratory analysis project using Python and Pandas on Airbnb calendar data.
+[Open in Google Colab](https://colab.research.google.com/github/suiee8/airbnb-calendar-pandas-cleaning1/blob/main/Airbnb_Calendar_Data_Cleaning.ipynb) · [Read the source data report](PROJECT_REPORT.md)
 
-## Dataset
+**Is January 50% or 67% available?** Two nights are available, one is unavailable and one has an unreadable flag. Counting all four treats the unknown night as booked. This notebook keeps all four rows and reports availability over the three known nights.
+
+## Try it without a dataset
+
+Open the notebook and choose **Runtime → Run all** in Colab. The default `USE_SAMPLE = True` runs eight fictional rows in memory and writes five CSVs under `output/sample/`. The final cell checks the results.
+
+| Check | Expected result |
+| --- | --- |
+| Rows after removing a duplicate | 7 |
+| Rows for review | 2, one bad date and one unknown availability flag |
+| January availability | 2 of 3 known nights (66.67%) |
+| February availability | 1 of 2 known nights (50%) |
+| Price to investigate | $1,200 |
+
+These figures describe the example only. A month with no known availability has a blank rate.
+
+## Use your own dataset
+
+Set `USE_SAMPLE = False` in the first code cell and rerun from the top. Real-data exports go directly under `output/`.
 
 The source calendar CSV contains listing IDs, dates, availability, and prices. The original file is not included in this repository because it is a large local dataset. Download your permitted copy and place it at `data/calendar.csv`, or upload it when running the notebook in Google Colab.
 
@@ -14,10 +32,8 @@ Expected columns:
 
 ## Run in Google Colab
 
-1. Open [Google Colab](https://colab.research.google.com/).
-2. Choose **File → Upload notebook** and upload `Airbnb_Calendar_Data_Cleaning.ipynb` from this repository.
-3. Run the notebook. If prompted, upload `calendar.csv` from your computer (a ZIP containing the CSV is also supported).
-4. The notebook creates an `output/` directory containing the cleaned data and quality-analysis CSVs.
+Run the notebook. If prompted, upload `calendar.csv` from your computer (a ZIP containing the CSV is also supported).
+The notebook creates an `output/` directory containing the cleaned data and quality-analysis CSVs.
 
 ## Run locally
 
@@ -26,7 +42,7 @@ python -m pip install -r requirements.txt
 jupyter notebook Airbnb_Calendar_Data_Cleaning.ipynb
 ```
 
-Place the CSV at `data/calendar.csv` or update the notebook's input path.
+For your own data, place the CSV at `data/calendar.csv` before running.
 
 ## Cleaning and analysis steps
 
@@ -41,6 +57,7 @@ Place the CSV at `data/calendar.csv` or update the notebook's input path.
 
 ## Outputs
 
+- `output/monthly_summary.csv`
 - `output/cleaned_calendar.csv`
 - `output/calendar_rows_for_review.csv`
 - `output/data_quality_summary.csv`
